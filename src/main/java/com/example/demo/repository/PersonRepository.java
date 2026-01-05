@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Iterator;
 
 @Repository
 public class PersonRepository {
@@ -28,6 +29,17 @@ public class PersonRepository {
     }
 
     public boolean remove(String name) {
-        return persons.removeIf(p -> p.getName().equalsIgnoreCase(name));
+        boolean removed = false;
+
+        Iterator<Person> iterator = persons.iterator();
+        while (iterator.hasNext()) {
+            Person p = iterator.next();
+            if (p.getName().equalsIgnoreCase(name)) {
+                iterator.remove();
+                removed = true;
+            }
+        }
+
+        return removed;
     }
 }
