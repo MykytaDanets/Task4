@@ -1,39 +1,28 @@
 package com.example.demo.model;
 
-import java.io.Serializable;
-import java.util.Arrays;
+import jakarta.persistence.*;
+import java.util.List;
 
-public class Teacher extends Person implements Serializable {
+@Entity
+@DiscriminatorValue("TEACHER")
+public class Teacher extends Person {
+
     private double salary;
-    private String[] subjectsTaught;
 
-    public Teacher() {
-    }
+    @ElementCollection
+    private List<String> subjectsTaught;
 
-    public Teacher(String name, int age, double salary, String[] subjectsTaught) {
+    public Teacher() {}
+
+    public Teacher(String name, int age, double salary, List<String> subjectsTaught) {
         super(name, age);
         this.salary = salary;
         this.subjectsTaught = subjectsTaught;
     }
 
-    public double getSalary() {
-        return salary;
-    }
+    public double getSalary() { return salary; }
+    public void setSalary(double salary) { this.salary = salary; }
 
-    public void setSalary(double salary) {
-        this.salary = salary;
-    }
-
-    public String[] getSubjectsTaught() {
-        return subjectsTaught;
-    }
-
-    public void setSubjectsTaught(String[] subjectsTaught) {
-        this.subjectsTaught = subjectsTaught;
-    }
-
-    @Override
-    public String toString() {
-        return "Teacher{name=" + getName() + ", age=" + getAge() + ", salary=" + salary + ", subjectsTaught=" + Arrays.toString(subjectsTaught) + "}";
-    }
+    public List<String> getSubjectsTaught() { return subjectsTaught; }
+    public void setSubjectsTaught(List<String> subjectsTaught) { this.subjectsTaught = subjectsTaught; }
 }

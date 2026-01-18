@@ -1,39 +1,29 @@
 package com.example.demo.model;
 
-import java.io.Serializable;
-import java.util.Arrays;
+import jakarta.persistence.*;
+import java.util.List;
 
-public class Student extends Person implements Serializable {
-    private int[] grades;
-    private String[] subjectsAttended;
+@Entity
+@DiscriminatorValue("STUDENT")
+public class Student extends Person {
 
-    public Student() {
-    }
+    @ElementCollection
+    private List<Integer> grades;
 
-    public Student(String name, int age, int[] grades, String[] subjectsAttended) {
+    @ElementCollection
+    private List<String> subjectsAttended;
+
+    public Student() {}
+
+    public Student(String name, int age, List<Integer> grades, List<String> subjectsAttended) {
         super(name, age);
         this.grades = grades;
         this.subjectsAttended = subjectsAttended;
     }
 
-    public int[] getGrades() {
-        return grades;
-    }
+    public List<Integer> getGrades() { return grades; }
+    public void setGrades(List<Integer> grades) { this.grades = grades; }
 
-    public void setGrades(int[] grades) {
-        this.grades = grades;
-    }
-
-    public String[] getSubjectsAttended() {
-        return subjectsAttended;
-    }
-
-    public void setSubjectsAttended(String[] subjectsAttended) {
-        this.subjectsAttended = subjectsAttended;
-    }
-
-    @Override
-    public String toString() {
-        return "Student{name=" + getName() + ", age=" + getAge() + ", grades=" + Arrays.toString(grades) + ", subjectsAttended=" + Arrays.toString(subjectsAttended) + "}";
-    }
+    public List<String> getSubjectsAttended() { return subjectsAttended; }
+    public void setSubjectsAttended(List<String> subjectsAttended) { this.subjectsAttended = subjectsAttended; }
 }
