@@ -9,7 +9,6 @@ public class Teacher extends Person {
 
     private double salary;
 
-    @ElementCollection
     private List<String> subjectsTaught;
 
     public Teacher() {}

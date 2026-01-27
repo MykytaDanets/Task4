@@ -6,11 +6,8 @@ import java.util.List;
 @Entity
 @DiscriminatorValue("STUDENT")
 public class Student extends Person {
-
-    @ElementCollection
     private List<Integer> grades;
 
-    @ElementCollection
     private List<String> subjectsAttended;
 
     public Student() {}
